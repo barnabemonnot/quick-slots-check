@@ -1,0 +1,15 @@
+[profile.default]
+src = "contracts/src"
+test = "contracts/test"
+out = "contracts/out"
+libs = ["contracts/lib"]
+cache_path = "contracts/cache"
+auto_detect_solc = true
+evm_version = "osaka"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "ipfs"
+cbor_metadata = true
+fs_permissions = [
+    { access = "read-write", path = "./" }
+]

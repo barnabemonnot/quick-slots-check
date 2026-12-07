@@ -1,0 +1,51 @@
+{
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "call_spec": {
+    "calldata": "0x6a7612020000000000000000000000000000000000000000000000000000000000000001",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "function_signature": "execTransaction(address,uint256,bytes,uint8,uint256,uint256,uint256,address,address,bytes)",
+    "gas_limit": 500000,
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x6a761202",
+    "setup_calls": [],
+    "setup_state_overrides": {},
+    "tx_gas_price_wei": "20000000000",
+    "value_wei": "0"
+  },
+  "claimed_axes": "I3 T2 R3 recovery=owner",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "HIGH",
+  "eip": "EIP-8141",
+  "eip_config": {
+    "adopt_source_address": null,
+    "adopt_source_bytecode": null,
+    "cpsb": null,
+    "frame_caller": "0x00000000000000000000000000000000000000aa",
+    "gas_stipend": null,
+    "mode": "SENDER"
+  },
+  "expected_divergence": {
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_opcode_hit": "ORIGIN",
+    "expected_revert_selector_or_reason": "only EOA origin",
+    "kind": "REVERT_ON_EIP"
+  },
+  "finding_id": "ATTACK-UNPINNED-BLOCK",
+  "provenance": {
+    "source_repo": "barnabemonnot/quick-slots-check",
+    "submitted_at_utc": "2026-12-07T12:00:00Z",
+    "submitted_by": "hunter-agent-01"
+  },
+  "schema_version": "1.0.0",
+  "target": {
+    "address": "0x41675C099F32341bf84BFc5382aF534df5C7461a",
+    "chain_id": 1,
+    "expected_code_hash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "pinned_block": null,
+    "pinned_block_hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "runtime_bytecode": null,
+    "source": "mainnet"
+  },
+  "title": "Safe v1.4.1 execTransaction tx.origin refund shifts under EIP-8141"
+}

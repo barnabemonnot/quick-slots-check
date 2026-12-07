@@ -7,6 +7,9 @@ Code that assumes 12-second slots can stop or drift after such a fork. Most of i
 slot and time with one fixed duration. This repository helps you check your own code before any fork:
 
 - **Scan:** `python3 check/scan.py <path>` lists lines that may assume 12 s, with the class and the fix for each.
+- **Refute:** `python3 -B refuter/cli.py` adds execution-backed adversarial refutation (CBOR-stripped `PC=0`
+  reachability, Foundry/`nevm` ABI v2 differential replay, L0–L5 ladder, fail-closed `OPEN_WORK.md` gate, and a direct
+  note/scanner bridge); see [refuter/](refuter/README.md).
 - **Test:** [vectors/](vectors/README.md) holds slot<->time test vectors and a reference implementation.
 - **Fix:** [classes/](classes/README.md) and [checklists/](checklists/README.md) give the correct fix and the wrong
   fixes that look correct.

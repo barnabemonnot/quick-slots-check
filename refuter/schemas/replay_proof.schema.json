@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "refuter/schemas/replay_proof.schema.json",
+  "title": "ReplayProof",
+  "description": "Cryptographically hashed real-EVM differential execution witness produced by refuter/replay/engine.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "finding_id",
+    "eip",
+    "breakage_class",
+    "call_binding",
+    "backend",
+    "live_binding",
+    "reachability",
+    "baseline_run",
+    "eip_run",
+    "determinism_check",
+    "mutant_control",
+    "divergence_observed",
+    "proof_hash",
+    "repro_command"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "finding_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "eip": {
+      "type": "string",
+      "enum": ["EIP-8141", "EIP-8298", "EIP-8037"]
+    },
+    "breakage_class": {
+      "type": "string",
+      "enum": [
+        "ORIGIN_SEMANTICS",
+        "VERIFY_STATICCALL",
+        "VERIFY_GAS_CAP",
+        "GASPRICE_LOWER_BOUND",
+        "EXTCODEHASH_MUTATION",
+        "DEFERRED_CODEHASH_READ",
+        "EOA_KEY_RETIREMENT_EIP3607",
+        "ETH_RECEIVE_HOOK_BREAK",
+        "STATE_CREATION_OOG",
+        "GASLEFT_UNDERFLOW_REFILL",
+        "INNER_OOG_OUTER_RESERVOIR"
+      ]
+    },
+    "call_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selector",
+        "calldata_sha256",
+        "caller",
+        "origin"
+      ],
+      "properties": {
+        "selector": {
+          "type": ["string", "null"],
+          "pattern": "^0x([0-9a-fA-F]{8})?$"
+        },
+        "calldata_sha256": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "caller": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "origin": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "fixture_contract": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "engine_binary",
+        "engine_version",
+        "hardfork",
+        "is_real_evm",
+        "command_argv"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": ["foundry", "nevm"]
+        },
+        "engine_binary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hardfork": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_real_evm": {
+          "type": "boolean"
+        },
+        "command_argv": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "live_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "rpc_url",
+        "pinned_block",
+        "pinned_block_hash",
+        "target_address",
+        "onchain_code_hash",
+        "raw_bytecode_len",
+        "cbor_stripped_bytecode_len",
+        "sourcify_match"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["mainnet", "local_bytecode", "solidity_fixture"]
+        },
+        "rpc_url": {
+          "type": ["string", "null"]
+        },
+        "pinned_block": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "pinned_block_hash": {
+          "type": ["string", "null"],
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "target_address": {
+          "type": ["string", "null"],
+          "pattern": "^0x[0-9a-fA-F]{40}$"
+        },
+        "onchain_code_hash": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "raw_bytecode_len": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cbor_stripped_bytecode_len": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourcify_match": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "reachability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cbor_metadata_stripped",
+        "selector_present_in_code",
+        "target_opcode",
+        "opcode_in_raw_bytes",
+        "opcode_in_executable_code",
+        "opcode_reachable_from_pc0",
+        "opcode_pcs",
+        "reachable_block_count",
+        "dead_code_suspected"
+      ],
+      "properties": {
+        "cbor_metadata_stripped": {
+          "type": "boolean"
+        },
+        "selector_present_in_code": {
+          "type": "boolean"
+        },
+        "target_opcode": {
+          "type": ["string", "null"]
+        },
+        "opcode_in_raw_bytes": {
+          "type": "boolean"
+        },
+        "opcode_in_executable_code": {
+          "type": "boolean"
+        },
+        "opcode_reachable_from_pc0": {
+          "type": "boolean"
+        },
+        "opcode_pcs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "reachable_block_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dead_code_suspected": {
+          "type": "boolean"
+        }
+      }
+    },
+    "baseline_run": {
+      "$ref": "#/$defs/executionRun"
+    },
+    "eip_run": {
+      "$ref": "#/$defs/executionRun"
+    },
+    "determinism_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repeat_runs",
+        "baseline_identical",
+        "eip_identical",
+        "baseline_digests",
+        "eip_digests"
+      ],
+      "properties": {
+        "repeat_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseline_identical": {
+          "type": "boolean"
+        },
+        "eip_identical": {
+          "type": "boolean"
+        },
+        "baseline_digests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          }
+        },
+        "eip_digests": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^0x[0-9a-fA-F]{64}$"
+          }
+        }
+      }
+    },
+    "mutant_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executed",
+        "description",
+        "control_matches_baseline",
+        "control_trace_digest"
+      ],
+      "properties": {
+        "executed": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "control_matches_baseline": {
+          "type": "boolean"
+        },
+        "control_trace_digest": {
+          "type": ["string", "null"],
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        }
+      }
+    },
+    "divergence_observed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diverged",
+        "kind",
+        "summary"
+      ],
+      "properties": {
+        "diverged": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": ["string", "null"],
+          "enum": [
+            "REVERT_ON_EIP",
+            "SUCCEED_ON_EIP",
+            "STATE_DIFF_DIVERGENCE",
+            "RETURN_DATA_DIVERGENCE",
+            "GASLEFT_UNDERFLOW",
+            "NONE",
+            null
+          ]
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "proof_hash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    },
+    "repro_command": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "executionRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "success",
+        "status",
+        "gas_used",
+        "return_data",
+        "revert_reason",
+        "state_diff_hash",
+        "trace_digest",
+        "trace_reached_target",
+        "trace_matched_selector",
+        "trace_hit_eip_opcodes",
+        "trace_step_count",
+        "state_creation_ops"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "success": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["SUCCESS", "REVERT", "HALT", "INVALID"]
+        },
+        "gas_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "return_data": {
+          "type": "string",
+          "pattern": "^0x([0-9a-fA-F]{2})*$"
+        },
+        "revert_reason": {
+          "type": ["string", "null"]
+        },
+        "state_diff_hash": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "trace_digest": {
+          "type": "string",
+          "pattern": "^0x[0-9a-fA-F]{64}$"
+        },
+        "trace_reached_target": {
+          "type": "boolean"
+        },
+        "trace_matched_selector": {
+          "type": "boolean"
+        },
+        "trace_hit_eip_opcodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "trace_step_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "state_creation_ops": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sstore_zero_to_nonzero",
+            "sstore_zero_to_nonzero_to_zero",
+            "new_accounts_created",
+            "code_deposit_bytes"
+          ],
+          "properties": {
+            "sstore_zero_to_nonzero": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sstore_zero_to_nonzero_to_zero": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "new_accounts_created": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "code_deposit_bytes": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

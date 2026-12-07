@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EIP8141-MAINNET-USDC-CBOR",
+  "title": "False-positive scanner match: 0x32 ORIGIN byte in USDC_Proxy CBOR metadata tail",
+  "eip": "EIP-8141",
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "HIGH",
+  "claimed_axes": "I3 T3 R3 recovery=none",
+  "target": {
+    "source": "mainnet",
+    "chain_id": 1,
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "fixture_contract": null,
+    "pinned_block": 26578305,
+    "pinned_block_hash": null,
+    "runtime_bytecode": null,
+    "expected_code_hash": null
+  },
+  "call_spec": {
+    "function_signature": "implementation()",
+    "selector": "0x5c60da1b",
+    "calldata": "0x5c60da1b",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "0",
+    "gas_limit": 300000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {},
+    "setup_calls": []
+  },
+  "eip_config": {
+    "mode": "DEFAULT",
+    "frame_caller": "0x00000000000000000000000000000000000000aa",
+    "adopt_source_bytecode": null,
+    "adopt_source_address": null,
+    "adopt_target_address": null,
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null
+  },
+  "expected_divergence": {
+    "kind": "REVERT_ON_EIP",
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_revert_selector_or_reason": null,
+    "expected_opcode_hit": "ORIGIN"
+  },
+  "provenance": {
+    "submitted_by": "runner-dev-fixture",
+    "source_repo": null,
+    "submitted_at_utc": "2026-12-07T12:00:00Z"
+  }
+}

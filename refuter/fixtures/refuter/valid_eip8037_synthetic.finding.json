@@ -1,0 +1,52 @@
+{
+  "breakage_class": "GASLEFT_UNDERFLOW_REFILL",
+  "call_spec": {
+    "calldata": "0x12345678",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "function_signature": "measureTransientWrite()",
+    "gas_limit": 500000,
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x12345678",
+    "setup_calls": [],
+    "setup_state_overrides": {},
+    "tx_gas_price_wei": "1000000000",
+    "value_wei": "0"
+  },
+  "claimed_axes": "I3 T1 R2",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "HIGH",
+  "eip": "EIP-8037",
+  "eip_config": {
+    "adopt_source_address": null,
+    "adopt_source_bytecode": null,
+    "cpsb": 1530,
+    "frame_caller": null,
+    "gas_stipend": null,
+    "mode": null
+  },
+  "expected_divergence": {
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_opcode_hit": "GAS",
+    "expected_revert_selector_or_reason": "0x4e487b71",
+    "kind": "GASLEFT_UNDERFLOW"
+  },
+  "finding_id": "EIP8037-UNDERFLOW-001",
+  "provenance": {
+    "source_repo": null,
+    "submitted_at_utc": "2026-12-07T12:05:00Z",
+    "submitted_by": "hunter-agent-02"
+  },
+  "schema_version": "1.0.0",
+  "target": {
+    "address": null,
+    "chain_id": 1,
+    "expected_code_hash": null,
+    "fixture_contract": "GasMeteredTransientWriter",
+    "pinned_block": null,
+    "pinned_block_hash": null,
+    "runtime_bytecode": null,
+    "source": "solidity_fixture"
+  },
+  "title": "GasMeteredTransientWriter panics with Panic(0x11) on EIP-8037 reservoir refill"
+}

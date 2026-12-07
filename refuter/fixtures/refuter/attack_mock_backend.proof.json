@@ -1,0 +1,120 @@
+{
+  "backend": {
+    "command_argv": [
+      "forge",
+      "test",
+      "--match-test",
+      "testDifferentialReplay"
+    ],
+    "engine_binary": "mock-evm",
+    "engine_version": "mock-0.0",
+    "hardfork": "osaka",
+    "is_real_evm": false,
+    "name": "mock"
+  },
+  "baseline_run": {
+    "gas_used": 48210,
+    "label": "pre_eip_baseline",
+    "return_data": "0x0000000000000000000000000000000000000000000000000000000000000001",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x3333333333333333333333333333333333333333333333333333333333333333",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "trace_hit_eip_opcodes": [
+      "ORIGIN"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 412
+  },
+  "breakage_class": "ORIGIN_SEMANTICS",
+  "call_binding": {
+    "calldata_sha256": "0xb73951fd4cf0e219447b9aedf4e16007f984565f3dfb1489ae4ed4e191f38455",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": null,
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x6a761202"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "REVERT_ON_EIP",
+    "summary": "Baseline succeeded (gas=48210); EIP-8141 reverted with 'only EOA origin'"
+  },
+  "eip": "EIP-8141",
+  "eip_run": {
+    "gas_used": 26105,
+    "label": "post_eip_enabled",
+    "return_data": "0x08c379a0",
+    "revert_reason": "only EOA origin",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 0
+    },
+    "state_diff_hash": "0x4444444444444444444444444444444444444444444444444444444444444444",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "trace_hit_eip_opcodes": [
+      "ORIGIN"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 145
+  },
+  "finding_id": "EIP8141-SAFE-001",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 23526,
+    "onchain_code_hash": "0x2222222222222222222222222222222222222222222222222222222222222222",
+    "pinned_block": 26578305,
+    "pinned_block_hash": "0x1111111111111111111111111111111111111111111111111111111111111111",
+    "raw_bytecode_len": 23579,
+    "rpc_url": "https://ethereum-rpc.publicnode.com",
+    "source": "mainnet",
+    "sourcify_match": "exact_match",
+    "target_address": "0x41675c099f32341bf84bfc5382af534df5c7461a"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "description": "Re-ran with EIP-8141 frame caller disabled",
+    "executed": true
+  },
+  "proof_hash": "0xb96e6f3657071715affc27bf7d1f37fd877f6412d91a8c0b1798e8ee3b82a00f",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      1234
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 312,
+    "selector_present_in_code": true,
+    "target_opcode": "ORIGIN"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/refuter/valid_eip8141_mainnet.finding.json",
+  "schema_version": "1.0.0"
+}

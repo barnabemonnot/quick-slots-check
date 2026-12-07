@@ -1,0 +1,123 @@
+{
+  "backend": {
+    "command_argv": [
+      "forge",
+      "test",
+      "--match-test",
+      "testEIP8037"
+    ],
+    "engine_binary": "forge",
+    "engine_version": "forge Version: 1.5.1-stable",
+    "hardfork": "osaka",
+    "is_real_evm": true,
+    "name": "foundry"
+  },
+  "baseline_run": {
+    "gas_used": 49120,
+    "label": "pre_eip_baseline",
+    "return_data": "0x0000000000000000000000000000000000000000000000000000000000006000",
+    "revert_reason": null,
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 1
+    },
+    "state_diff_hash": "0x7777777777777777777777777777777777777777777777777777777777777777",
+    "status": "SUCCESS",
+    "success": true,
+    "trace_digest": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "trace_hit_eip_opcodes": [
+      "GAS",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 96
+  },
+  "breakage_class": "GASLEFT_UNDERFLOW_REFILL",
+  "call_binding": {
+    "calldata_sha256": "0xb2ed992186a5cb19f6668aade821f502c1d00970dfd0e35128d51bac4649916c",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "fixture_contract": "GasMeteredTransientWriter",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "selector": "0x12345678"
+  },
+  "determinism_check": {
+    "baseline_digests": [
+      "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "baseline_identical": true,
+    "eip_digests": [
+      "0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "eip_identical": true,
+    "repeat_runs": 2
+  },
+  "divergence_observed": {
+    "diverged": true,
+    "kind": "GASLEFT_UNDERFLOW",
+    "summary": "Baseline returned gas delta; EIP-8037 refill caused Panic(0x11)"
+  },
+  "eip": "EIP-8037",
+  "eip_run": {
+    "gas_used": 31450,
+    "label": "post_eip_enabled",
+    "return_data": "0x4e487b710000000000000000000000000000000000000000000000000000000000000011",
+    "revert_reason": "Panic(0x11): arithmetic underflow",
+    "state_creation_ops": {
+      "code_deposit_bytes": 0,
+      "new_accounts_created": 0,
+      "sstore_zero_to_nonzero": 0,
+      "sstore_zero_to_nonzero_to_zero": 1
+    },
+    "state_diff_hash": "0x8888888888888888888888888888888888888888888888888888888888888888",
+    "status": "REVERT",
+    "success": false,
+    "trace_digest": "0xdddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "trace_hit_eip_opcodes": [
+      "GAS",
+      "SSTORE"
+    ],
+    "trace_matched_selector": true,
+    "trace_reached_target": true,
+    "trace_step_count": 88
+  },
+  "finding_id": "EIP8037-UNDERFLOW-001",
+  "live_binding": {
+    "cbor_stripped_bytecode_len": 970,
+    "onchain_code_hash": "0x6666666666666666666666666666666666666666666666666666666666666666",
+    "pinned_block": null,
+    "pinned_block_hash": null,
+    "raw_bytecode_len": 1024,
+    "rpc_url": null,
+    "source": "solidity_fixture",
+    "sourcify_match": null,
+    "target_address": "0x5555555555555555555555555555555555555555"
+  },
+  "mutant_control": {
+    "control_matches_baseline": true,
+    "control_trace_digest": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "description": "Re-ran with EIP-8037 reservoir refill disabled",
+    "executed": true
+  },
+  "proof_hash": "0x9b86e34f663f0f28f4a3961bf24c430ed8d660a146da19b113429fd39047f446",
+  "reachability": {
+    "cbor_metadata_stripped": true,
+    "dead_code_suspected": false,
+    "opcode_in_executable_code": true,
+    "opcode_in_raw_bytes": true,
+    "opcode_pcs": [
+      88,
+      134
+    ],
+    "opcode_reachable_from_pc0": true,
+    "reachable_block_count": 14,
+    "selector_present_in_code": true,
+    "target_opcode": "GAS"
+  },
+  "repro_command": "eip-refuter verify --finding fixtures/refuter/valid_eip8037_synthetic.finding.json",
+  "schema_version": "1.0.0"
+}
