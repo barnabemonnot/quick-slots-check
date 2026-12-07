@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EIP8037-SYNTH-003",
+  "title": "OuterReservoirCaller recovery succeeds under EIP-8037 reservoir rollback after inner OOG",
+  "eip": "EIP-8037",
+  "breakage_class": "INNER_OOG_OUTER_RESERVOIR",
+  "claimed_effect": "DRIFTS",
+  "claimed_impact": "MEDIUM",
+  "claimed_axes": "I2 T2 R2 recovery=gas-aware",
+  "target": {
+    "source": "solidity_fixture",
+    "chain_id": 1,
+    "address": "0x0000000000000000000000000000000000008039",
+    "fixture_contract": "OuterReservoirCaller",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "runtime_bytecode": null,
+    "expected_code_hash": null
+  },
+  "call_spec": {
+    "function_signature": "callAndRecover(uint256,uint256)",
+    "selector": "0xd5704521",
+    "calldata": "0xd5704521000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000dc",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "0",
+    "gas_limit": 600000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {},
+    "setup_calls": []
+  },
+  "eip_config": {
+    "mode": null,
+    "frame_caller": null,
+    "adopt_source_bytecode": null,
+    "adopt_source_address": null,
+    "adopt_target_address": null,
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null
+  },
+  "expected_divergence": {
+    "kind": "SUCCEED_ON_EIP",
+    "baseline_expect_success": false,
+    "eip_expect_success": true,
+    "expected_revert_selector_or_reason": "OutOfGas",
+    "expected_opcode_hit": "SSTORE"
+  },
+  "provenance": {
+    "submitted_by": "runner-dev-fixture",
+    "source_repo": null,
+    "submitted_at_utc": "2026-12-07T12:00:00Z"
+  }
+}

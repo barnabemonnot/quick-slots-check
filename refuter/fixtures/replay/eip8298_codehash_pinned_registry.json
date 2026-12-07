@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EIP8298-SYNTH-001",
+  "title": "CodeHashPinnedRegistry breaks in Tx 2 after subject adopts new code via SETCODEFROM",
+  "eip": "EIP-8298",
+  "breakage_class": "EXTCODEHASH_MUTATION",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "HIGH",
+  "claimed_axes": "I3 T2 R3 recovery=repin",
+  "target": {
+    "source": "solidity_fixture",
+    "chain_id": 1,
+    "address": "0x0000000000000000000000000000000000008298",
+    "fixture_contract": "CodeHashPinnedRegistry",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "runtime_bytecode": null,
+    "expected_code_hash": null
+  },
+  "call_spec": {
+    "function_signature": "executeIfPinned(address)",
+    "selector": "0x9f233909",
+    "calldata": "0x9f2339090000000000000000000000000000000000000000000000000000000000005555",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "0",
+    "gas_limit": 500000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {
+      "0x0000000000000000000000000000000000005555": {
+        "code": "solidity_fixture:AdoptableSubjectV1"
+      }
+    },
+    "setup_calls": [
+      {
+        "to": "0x0000000000000000000000000000000000008298",
+        "caller": "0x1111111111111111111111111111111111111111",
+        "origin": "0x1111111111111111111111111111111111111111",
+        "calldata": "0xbd05f7720000000000000000000000000000000000000000000000000000000000005555",
+        "value_wei": "0",
+        "gas_limit": 500000
+      }
+    ]
+  },
+  "eip_config": {
+    "mode": null,
+    "frame_caller": null,
+    "adopt_source_bytecode": null,
+    "adopt_source_fixture": "AdoptableSubjectV2",
+    "adopt_source_address": null,
+    "adopt_target_address": "0x0000000000000000000000000000000000005555",
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null
+  },
+  "expected_divergence": {
+    "kind": "REVERT_ON_EIP",
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_revert_selector_or_reason": "codehash mutated",
+    "expected_opcode_hit": "EXTCODEHASH"
+  },
+  "provenance": {
+    "submitted_by": "runner-dev-fixture",
+    "source_repo": null,
+    "submitted_at_utc": "2026-12-07T12:00:00Z"
+  }
+}

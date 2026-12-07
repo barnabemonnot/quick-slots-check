@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EIP8298-SYNTH-003",
+  "title": "DeferredCodeHashChecker reverts when reading EXTCODEHASH in same tx under EIP-8298 deferred commit",
+  "eip": "EIP-8298",
+  "breakage_class": "DEFERRED_CODEHASH_READ",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "HIGH",
+  "claimed_axes": "I2 T2 R2 recovery=two-tx",
+  "target": {
+    "source": "solidity_fixture",
+    "chain_id": 1,
+    "address": "0x000000000000000000000000000000000000829a",
+    "fixture_contract": "DeferredCodeHashChecker",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "runtime_bytecode": null,
+    "expected_code_hash": null
+  },
+  "call_spec": {
+    "function_signature": "verifySameTxCodeHash(address)",
+    "selector": "0x3c91e5d5",
+    "calldata": "0x3c91e5d50000000000000000000000000000000000000000000000000000000000005555",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "0",
+    "gas_limit": 500000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {
+      "0x0000000000000000000000000000000000005555": {
+        "code": "solidity_fixture:AdoptableSubjectV1"
+      },
+      "0x0000000000000000000000000000000000005556": {
+        "code": "solidity_fixture:AdoptableSubjectV2"
+      }
+    },
+    "setup_calls": [
+      {
+        "to": "0x000000000000000000000000000000000000829a",
+        "caller": "0x1111111111111111111111111111111111111111",
+        "origin": "0x1111111111111111111111111111111111111111",
+        "calldata": "0xf82d1d220000000000000000000000000000000000000000000000000000000000005556",
+        "value_wei": "0",
+        "gas_limit": 500000
+      }
+    ]
+  },
+  "eip_config": {
+    "mode": null,
+    "frame_caller": null,
+    "adopt_source_bytecode": null,
+    "adopt_source_address": "0x0000000000000000000000000000000000005556",
+    "adopt_target_address": "0x0000000000000000000000000000000000005555",
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null
+  },
+  "expected_divergence": {
+    "kind": "REVERT_ON_EIP",
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_revert_selector_or_reason": "deferred codehash not yet committed",
+    "expected_opcode_hit": "EXTCODEHASH"
+  },
+  "provenance": {
+    "submitted_by": "runner-dev-fixture",
+    "source_repo": null,
+    "submitted_at_utc": "2026-12-07T12:00:00Z"
+  }
+}

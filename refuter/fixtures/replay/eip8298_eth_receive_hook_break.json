@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "finding_id": "EIP8298-SYNTH-002",
+  "title": "EthPushCaller plain ETH push reverts once EOA adopts NoReceiveAdoptedCode via EIP-8298",
+  "eip": "EIP-8298",
+  "breakage_class": "ETH_RECEIVE_HOOK_BREAK",
+  "claimed_effect": "BREAKS",
+  "claimed_impact": "MEDIUM",
+  "claimed_axes": "I2 T2 R2 recovery=pull",
+  "target": {
+    "source": "solidity_fixture",
+    "chain_id": 1,
+    "address": "0x0000000000000000000000000000000000008299",
+    "fixture_contract": "EthPushCaller",
+    "pinned_block": 0,
+    "pinned_block_hash": null,
+    "runtime_bytecode": null,
+    "expected_code_hash": null
+  },
+  "call_spec": {
+    "function_signature": "pushEth(address)",
+    "selector": "0x78ba2414",
+    "calldata": "0x78ba24140000000000000000000000000000000000000000000000000000000000007777",
+    "caller": "0x1111111111111111111111111111111111111111",
+    "origin": "0x1111111111111111111111111111111111111111",
+    "value_wei": "1000000000000000",
+    "gas_limit": 500000,
+    "tx_gas_price_wei": "20000000000",
+    "setup_state_overrides": {},
+    "setup_calls": []
+  },
+  "eip_config": {
+    "mode": null,
+    "frame_caller": null,
+    "adopt_source_bytecode": null,
+    "adopt_source_fixture": "NoReceiveAdoptedCode",
+    "adopt_source_address": null,
+    "adopt_target_address": "0x0000000000000000000000000000000000007777",
+    "cpsb": 1530,
+    "gas_stipend": null,
+    "eip_gas_price_wei": null
+  },
+  "expected_divergence": {
+    "kind": "REVERT_ON_EIP",
+    "baseline_expect_success": true,
+    "eip_expect_success": false,
+    "expected_revert_selector_or_reason": "eth push reverted",
+    "expected_opcode_hit": "CALL"
+  },
+  "provenance": {
+    "submitted_by": "runner-dev-fixture",
+    "source_repo": null,
+    "submitted_at_utc": "2026-12-07T12:00:00Z"
+  }
+}
